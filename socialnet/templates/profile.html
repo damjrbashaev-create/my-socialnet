@@ -1,0 +1,21 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h2>@{{ user.username }}</h2>
+<p class="bio">{{ user.bio or "Нет описания" }}</p>
+{% if user.username == session.username %}
+  <form method="post" action="{{ url_for('edit_bio') }}" class="bio-form">
+    <textarea name="bio" maxlength="300" placeholder="О себе...">{{ user.bio }}</textarea>
+    <button type="submit">Обновить</button>
+  </form>
+{% endif %}
+
+<h3>Посты ({{ posts|length }})</h3>
+{% for p in posts %}
+  <article class="post">
+    <p>{{ p.content }}</p>
+    <small>{{ p.created_at }} • ❤️ {{ p.likes_count }}</small>
+  </article>
+{% else %}
+  <p>Постов пока нет.</p>
+{% endfor %}
+{% endblock %}

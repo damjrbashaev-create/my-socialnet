@@ -1,0 +1,37 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h2>Лента</h2>
+<form method="post" action="{{ url_for('create_post') }}" class="new-post">
+  <textarea name="content" placeholder="Что нового?" maxlength="500" required></textarea>
+  <button type="submit">Опубликовать</button>
+</form>
+
+{% for p in posts %}
+  <article class="post">
+    <header>
+      <a href="{{ url_for('profile', username=p.username) }}">@{{ p.username }}</a>
+      <small>{{ p.created_at }}</small>
+    </header>
+    <p>{{ p.content }}</p>
+    <div class="actions">
+      <form method="post" action="{{ url_for('like', post_id=p.id) }}">
+        <button type="submit" class="like {% if p.liked %}liked{% endif %}">
+          ❤️ {{ p.likes_count }}
+        </button>
+      </form>
+      <span>💬 {{ p.comments_count }}</span>
+    </div>
+    <div class="comments">
+      {% for c in comments[p.id] %}
+        <p><b>@{{ c.username }}</b>: {{ c.content }}</p>
+      {% endfor %}
+      <form method="post" action="{{ url_for('comment', post_id=p.id) }}">
+        <input name="content" placeholder="Комментарий..." required>
+        <button type="submit">➤</button>
+      </form>
+    </div>
+  </article>
+{% else %}
+  <p>Пока нет постов. Будьте первым!</p>
+{% endfor %}
+{% endblock %}
